@@ -4,7 +4,7 @@ djpi copies media off a DJI Osmo Action 6 or Pocket 3 to local, S3 and Immich ar
 
 ## Check
 
-- `nix develop -c ./scripts/check.sh` is the whole gate and what CI runs: gofmt, nixfmt, shellcheck, actionlint, `go test` (also `-race`), `go vet`, the `.forgejo/scripts` tests and `nix flake check`. Run it before pushing.
+- `nix develop -c ./scripts/check.sh` is the whole gate: it runs `nix flake check`, and the flake's checks are gofmt, nixfmt, shellcheck, `go test` (also `-race`), `go vet` and the module's evaluation. nixbot builds the same checks on every push and pull request. Run it before pushing.
 - Run one package with `nix develop -c go test ./internal/<pkg>/...`.
 - Try it: `go run ./cmd/djpi serve --config djpi.example.json`.
 
@@ -17,7 +17,7 @@ djpi copies media off a DJI Osmo Action 6 or Pocket 3 to local, S3 and Immich ar
 
 ## Commits and releases
 
-- Conventional Commits, `type(scope): summary`. semantic-release cuts versions from `main`; a breaking change bumps minor (pre-1.0). Do not edit `VERSION` by hand.
+- Conventional Commits, `type(scope): summary`. A version is `0.<commit count>`, from the flake. After a push to `main` has built green, nixbot's effect (`herculesCI` in `flake.nix`) makes the release `v<version>` on the forge.
 - Third-party protocol code or fixtures: record provenance in `THIRD_PARTY_NOTICES.md`.
 
 ## Docs
