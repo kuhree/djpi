@@ -27,9 +27,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.callPackage ./package.nix { };
-      defaultText = lib.literalExpression "pkgs.callPackage ./nix/package.nix { }";
-      description = "djpi package to run.";
+      description = "djpi package to run. The flake's module sets it to the flake's own build.";
     };
 
     stateDirectory = lib.mkOption {
